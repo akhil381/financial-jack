@@ -1,65 +1,76 @@
-import Image from "next/image";
+import Header from "@/components/Header";
+import Hero from "@/components/Hero";
+import TrustBar from "@/components/TrustBar";
+import Services from "@/components/Services";
+import WhyUs from "@/components/WhyUs";
+import NexusMap from "@/components/NexusMap";
+import ProofStats from "@/components/ProofStats";
+import Testimonials from "@/components/Testimonials";
+import HowItWorks from "@/components/HowItWorks";
+import FAQ from "@/components/FAQ";
+import ContactCTA from "@/components/ContactCTA";
+import Footer from "@/components/Footer";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What is economic nexus and does my business have it?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Economic nexus requires businesses to collect and remit sales tax in states where they exceed certain sales thresholds — even without a physical presence. Most states set this at $100,000 in sales or 200 transactions annually.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is SALT compliance and why does it matter?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "SALT stands for State and Local Tax. SALT compliance refers to accurately calculating, collecting, and remitting sales and use taxes to every applicable state jurisdiction. Non-compliance can result in audits, back taxes, interest, and significant penalties.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is a nexus study and how does it work?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "A nexus study is a formal analysis of your business's connections to various states — physical locations, employees, inventory, and sales volume — to determine where you have tax obligations.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How does the free consultation work?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Book a 30-minute call with one of our CPAs at no charge and with no obligation. We'll discuss your business structure, current tax situation, any compliance concerns, and potential savings opportunities.",
+      },
+    },
+  ],
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <Header />
+      <main>
+        <Hero />
+        <TrustBar />
+        <Services />
+        <WhyUs />
+        <NexusMap />
+        <ProofStats />
+        <Testimonials />
+        <HowItWorks />
+        <FAQ />
+        <ContactCTA />
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }
