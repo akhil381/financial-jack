@@ -165,7 +165,7 @@ export default function ProofStats() {
             <div className="grid grid-cols-2 gap-4">
               {[
                 { city: "New York, NY", country: "United States" },
-                { city: "Wilmington, DE", country: "United States" },
+                { city: "Dover, DE", country: "United States" },
                 { city: "Toronto", country: "Canada" },
                 { city: "Mumbai", country: "India" },
               ].map((office, i) => (

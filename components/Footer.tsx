@@ -85,7 +85,7 @@ export default function Footer() {
             <ul className="space-y-3">
               {[
                 { city: "New York, NY", country: "United States" },
-                { city: "Wilmington, DE", country: "United States" },
+                { city: "Dover, DE", country: "United States" },
                 { city: "Toronto", country: "Canada" },
                 { city: "Mumbai", country: "India" },
               ].map((o) => (
